@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anjaramamy · Développeur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: editorial, playful-calm art-book
+   IDEA: the pages of an illustrated print booklet, "Part. 01", "Part. 02"
+   PICTURE: big geometric title, vertical lettering, flat colour blocks (blue, green, mustard) as the illustrations
+   COLOUR and TYPE: ivory paper, near-black ink, cobalt / green / mustard blocks; Jost bold caps + Playfair small labels
+   LAYOUT: each section a printed spread with a big part number, side text and a colour block */
+:root{color-scheme:light dark;--paper:light-dark(#fbf7ec,#1b1a17);--sheet:light-dark(#fffdf6,#23221e);--ink:light-dark(#1f1f1f,#f1ede2);--soft:light-dark(#6b675c,#aaa496);--line:light-dark(#e6dfcc,#38352e);--blue:#1f6fd1;--green:#2bb44a;--mustard:#f0b43c;--coral:#f07a55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.serif{font-family:"Playfair Display",Georgia,serif;font-weight:400}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0;flex-wrap:wrap}
+.mono{font-weight:500;font-size:22px;letter-spacing:.06em;color:var(--soft);display:flex;align-items:center;gap:10px}
+.mono::after{content:"";width:34px;border-top:1px solid var(--soft);transform:rotate(-35deg)}
+nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0;flex-wrap:wrap;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+nav a{text-decoration:none}nav a:hover{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* hero sheet */
+.sheet{background:var(--sheet);box-shadow:0 18px 40px -22px rgba(40,30,10,.35);position:relative}
+.hero{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 90px;gap:36px;padding:64px 56px 56px;min-height:540px}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.side .serif{font-size:20px;line-height:1.15}
+.side p{margin:0;font-size:14px;color:var(--soft)}
+.side b{font-weight:600;text-transform:uppercase;letter-spacing:.06em;line-height:1.9}
+.center{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:28px}
+.art{position:relative;width:min(100%,340px);aspect-ratio:1}
+.art .c1{position:absolute;inset:6% 4% 18% 10%;background:var(--blue);border-radius:52% 48% 44% 56%/58% 46% 54% 42%}
+.art .c2{position:absolute;inset:26% 18% 4% 22%;background:#f4c79c;border-radius:50%}
+.art .c3{position:absolute;left:34%;top:58%;width:14%;aspect-ratio:1;background:var(--coral);border-radius:50%;opacity:.7}
+.art .c4{position:absolute;right:28%;top:58%;width:12%;aspect-ratio:1;background:var(--coral);border-radius:50%;opacity:.7}
+.art code{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);font:700 clamp(30px,5vw,48px)/1 Jost,sans-serif;color:#1f1f1f}
+h1{margin:0;font-weight:700;font-size:clamp(30px,5vw,54px);line-height:1.05;letter-spacing:.06em;text-transform:uppercase;text-wrap:balance}
+.vert{writing-mode:vertical-rl;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(18px,2.2vw,26px);display:flex;gap:14px;justify-self:end;line-height:1}
+.vert span:last-child{color:var(--soft)}
+.block{position:absolute;right:56px;bottom:56px;width:62px;height:38px;background:var(--blue)}
+
+/* parts */
+.part{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;padding:72px 56px;margin-top:40px}
+.pn{display:flex;align-items:flex-end;gap:6px;line-height:.8}
+.pn small{font-weight:600;font-size:22px}
+.pn b{font-weight:700;font-size:clamp(72px,9vw,112px);letter-spacing:-.02em}
+.part h2{margin:22px 0 10px;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+.part .intro{margin:0;color:var(--soft);font-size:15px;max-width:22em}
+.tab{width:120px;height:18px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:30px 36px}
+.it h3{margin:0 0 6px;font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.05em}
+.it p{margin:0;color:var(--soft);font-size:15px}
+.it .k{font-family:"Playfair Display",serif;font-style:italic;font-size:15px;color:var(--soft);margin-bottom:4px}
+.tags{margin-top:10px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.sq{display:inline-block;width:12px;height:12px;margin-right:10px;vertical-align:1px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px 36px}
+.skills h3{margin:0 0 8px;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.1em}
+.skills p{margin:0;color:var(--soft)}
+.certs{columns:2 260px;column-gap:36px;margin:36px 0 0;padding:0;list-style:none}
+.certs li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.contact a,.contact div{display:block;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;font-size:clamp(17px,2vw,22px);font-weight:500;overflow-wrap:anywhere}
+.contact a:hover{color:var(--blue)}
+.contact span{display:block;font-family:"Playfair Display",serif;font-style:italic;font-size:14px;color:var(--soft)}
+footer{padding:40px 0 48px;text-align:center;font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.14em}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:40px 26px 90px;min-height:0}.vert{writing-mode:horizontal-tb;justify-self:start;flex-direction:column;gap:6px;font-size:18px}.side{order:2}.center{order:1}.block{right:26px;bottom:30px}.part{grid-template-columns:1fr;gap:30px;padding:48px 26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="mono">A</div>
+  <ul><li><a href="#services">Services</a></li><li><a href="#projets">Projets</a></li><li><a href="#competences">Compétences</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<header class="sheet hero">
+  <div class="side">
+    <div class="serif">Anjaramamy<br>Andrianilana</div>
+    <p>Je crée des applications web et des solutions sur mesure, du front-end au back-end. Plus de 3 ans d'expérience sur des projets pour des clients français : sites, applications métier, portails et automatisations.</p>
+    <b>Antananarivo<br>À distance</b>
+  </div>
+  <div class="center">
+    <div class="art" aria-hidden="true"><div class="c1"></div><div class="c2"></div><div class="c3"></div><div class="c4"></div><code>&lt;/&gt;</code></div>
+    <h1>Développeur</h1>
+  </div>
+  <div class="vert" aria-label="Full stack et Salesforce"><span>Full stack</span><span>Salesforce</span></div>
+  <div class="block" aria-hidden="true"></div>
+</header>
+
+<section class="sheet part" id="services">
+  <div>
+    <div class="pn"><small>Part.</small><b>01</b></div>
+    <h2>Ce que je fais</h2>
+    <p class="intro">Je peux partir de zéro ou reprendre un projet existant pour le corriger ou le faire évoluer.</p>
+  </div>
+  <div>
+    <div class="tab" style="background:var(--green)"></div>
+    <div class="grid">
+      <div class="it"><h3>Applications web</h3><p>Interfaces modernes en React, TypeScript ou Angular, et back-end en Laravel, Java ou Python.</p></div>
+      <div class="it"><h3>WordPress &amp; e-commerce</h3><p>Création, personnalisation et correction de sites WordPress et de boutiques WooCommerce.</p></div>
+      <div class="it"><h3>Salesforce</h3><p>Composants LWC sur mesure, code Apex, automatisations avec Flow et Platform Events.</p></div>
+      <div class="it"><h3>Maintenance</h3><p>Correction de bugs, analyse d'impact, tests de non-régression et nouvelles fonctionnalités.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet part" id="projets">
+  <div>
+    <div class="pn"><small>Part.</small><b>02</b></div>
+    <h2>Projets réalisés</h2>
+    <p class="intro">Une sélection de projets sur lesquels j'ai travaillé, en équipe ou en autonomie.</p>
+  </div>
+  <div>
+    <div class="tab" style="background:var(--mustard)"></div>
+    <div class="grid">
+      <div class="it"><div class="k">AXA Foundation · Plateforme métier</div><h3>Gestion de subventions</h3><p>Parcours candidat avec questionnaire configurable, écrans d'évaluation des dossiers, logique métier et automatisations.</p><div class="tags"><span class="sq" style="background:var(--blue)"></span>Salesforce · LWC · Apex</div></div>
+      <div class="it"><div class="k">Fondation de France · Portail web</div><h3>Blog sur un portail client</h3><p>Blog avec catégories et publication, et composants sur mesure pour l'affichage et le filtrage.</p><div class="tags"><span class="sq" style="background:var(--green)"></span>Experience Cloud · LWC</div></div>
+      <div class="it"><div class="k">SharinPix · Migration</div><h3>Processus de vente</h3><p>Reprise des devis, commandes et facturation sur une nouvelle solution, avec tests de bout en bout.</p><div class="tags"><span class="sq" style="background:var(--mustard)"></span>Revenue Cloud · Flow</div></div>
+      <div class="it"><div class="k">IZI by EDF · Field Service</div><h3>Changement de marque</h3><p>Transition de la marque IZI Confort vers IZI by EDF : analyse d'impact sur les processus existants et tests de non-régression.</p><div class="tags"><span class="sq" style="background:var(--coral)"></span>Field Service · Flow</div></div>
+      <div class="it"><div class="k">Restos du Cœur · Maintenance</div><h3>Gestion de programmes</h3><p>Maintenance corrective et évolutive d'une application de gestion des programmes et des bénéficiaires.</p><div class="tags"><span class="sq" style="background:var(--blue)"></span>Nonprofit Cloud</div></div>
+      <div class="it"><div class="k">OSTIE · Santé</div><h3>Organisme de santé interentreprises</h3><p>Participation à la conception d'une application pour un organisme de santé interentreprises.</p><div class="tags"><span class="sq" style="background:var(--green)"></span>JavaScript · TypeScript</div></div>
+      <div class="it"><div class="k">Agent Paper · E-commerce</div><h3>Boutique en ligne</h3><p>Développement d'une boutique en ligne et intégration du site marketing d'une entreprise.</p><div class="tags"><span class="sq" style="background:var(--coral)"></span>WordPress · WooCommerce</div></div>
+      <div class="it"><div class="k">Auxilium AI · Intelligence artificielle</div><h3>Interface d'une app d'IA</h3><p>Intégration graphique d'une application d'intelligence artificielle, du design aux composants.</p><div class="tags"><span class="sq" style="background:var(--blue)"></span>React · TypeScript</div></div>
+      <div class="it"><div class="k">Application métier</div><h3>Recherche d'emploi</h3><p>CV vidéo, éditeur de CV en ligne amélioré et nouveaux réglages administrateur.</p><div class="tags"><span class="sq" style="background:var(--green)"></span>Laravel · PHP</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet part" id="competences">
+  <div>
+    <div class="pn"><small>Part.</small><b>03</b></div>
+    <h2>Compétences</h2>
+    <p class="intro">Les outils que j'utilise au quotidien.</p>
+  </div>
+  <div>
+    <div class="tab" style="background:var(--blue)"></div>
+    <div class="skills">
+      <div><h3>Front-end</h3><p>React, TypeScript, JavaScript, Angular</p></div>
+      <div><h3>Back-end</h3><p>Laravel, PHP, Java, Python</p></div>
+      <div><h3>Salesforce</h3><p>Apex, LWC, Flow, Platform Events, SOQL</p></div>
+      <div><h3>Outils</h3><p>Git, GitHub, Jira, Trello, WordPress</p></div>
+    </div>
+    <ul class="certs">
+      <li>Salesforce Certified OmniStudio Developer</li>
+      <li>Salesforce Certified Agentforce Specialist</li>
+      <li>Salesforce Certified Data 360 Consultant</li>
+      <li>Salesforce Certified AI Associate</li>
+      <li>Salesforce Certified Associate</li>
+      <li>Certification JavaScript, CodinGame</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sheet part" id="contact">
+  <div>
+    <div class="pn"><small>Part.</small><b>04</b></div>
+    <h2>Un projet en tête ?</h2>
+    <p class="intro">Écrivez-moi pour en parler. Je réponds rapidement et je vous tiens au courant tout au long du projet.</p>
+  </div>
+  <div class="contact">
+    <div class="tab" style="background:var(--coral)"></div>
+    <a href="mailto:anjaramamy.andrianilana@gmail.com"><span>E-mail</span>anjaramamy.andrianilana@gmail.com</a>
+    <div><span>Téléphone</span>+261 38 22 033 35</div>
+    <a href="https://www.linkedin.com/in/anjaramamy-liantsoa-andrianilana-3a1710219/"><span>LinkedIn</span>Voir mon profil</a>
+  </div>
+</section>
+
+<footer>Anjaramamy Andrianilana · Développeur</footer>
+</div>
+</body>
+</html>
